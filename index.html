@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dan-Hafiz-Tech | Professional Web Development Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a0a0f;
+  --ink2: #12121a;
+  --ink3: #1c1c28;
+  --surface: #20202e;
+  --surface2: #28283a;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --violet: #7c3aed;
+  --violet-light: #8b5cf6;
+  --violet-glow: rgba(124,58,237,0.25);
+  --accent: #a78bfa;
+  --accent2: #c4b5fd;
+  --gold: #f59e0b;
+  --text: #e8e8f0;
+  --text2: #9898b0;
+  --text3: #6060780;
+  --white: #ffffff;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 20px 60px rgba(0,0,0,0.5);
+  --shadow-violet: 0 8px 32px rgba(124,58,237,0.35);
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --nav-h: 72px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─── SCROLLBAR ─────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--ink2); }
+::-webkit-scrollbar-thumb { background: var(--violet); border-radius: 3px; }
+
+/* ─── SELECTION ──────────────────────────────── */
+::selection { background: var(--violet); color: #fff; }
+
+/* ─── PAGES ──────────────────────────────────── */
+.page { display: none; min-height: 100vh; }
+.page.active { display: block; }
+
+/* ─── NAV ────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--nav-h);
+  background: rgba(10,10,15,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 5%;
+  transition: all 0.3s ease;
+}
+nav.scrolled { background: rgba(10,10,15,0.97); }
+
+.nav-inner {
+  width: 100%; max-width: 1280px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+}
+.logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex; align-items: center; gap: 2px;
+  list-style: none;
+}
+.nav-links a {
+  display: block; padding: 8px 16px;
+  font-size: 0.88rem; font-weight: 500;
+  color: var(--text2);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.2s;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: var(--white);
+  background: var(--surface);
+}
+
+.nav-cta {
+  background: var(--violet) !important;
+  color: #fff !important;
+  padding: 8px 22px !important;
+  font-weight: 600 !important;
+  box-shadow: var(--shadow-violet);
+}
+.nav-cta:hover { background: var(--violet-light) !important; transform: translateY(-1px); }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer;
+  padding: 4px; background: none; border: none;
+}
+.hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: var(--text); border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.mobile-menu {
+  display: none; position: fixed; top: var(--nav-h); left: 0; right: 0;
+  background: rgba(10,10,15,0.98); backdrop-filter: blur(20px);
+  z-index: 99; padding: 20px 5%;
+  border-bottom: 1px solid var(--border);
+}
+.mobile-menu.open { display: block; }
+.mobile-menu a {
+  display: block; padding: 14px 0;
+  font-size: 1rem; color: var(--text);
+  text-decoration: none; border-bottom: 1px solid var(--border);
+  transition: color 0.2s; cursor: pointer;
+}
+.mobile-menu a:hover { color: var(--accent); }
+
+/* ─── LAYOUT UTILS ───────────────────────────── */
+.container { max-width: 1280px; margin: 0 auto; padding: 0 5%; }
+.section { padding: 100px 0; }
+.section-sm { padding: 70px 0; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(124,58,237,0.12);
+  border: 1px solid rgba(124,58,237,0.3);
+  color: var(--accent);
+  font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 6px 16px; border-radius: 100px;
+  margin-bottom: 24px;
+}
+.badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.15; }
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.section-title span { color: var(--accent); }
+
+.section-sub {
+  font-size: 1.05rem; color: var(--text2);
+  max-width: 560px; line-height: 1.7;
+}
+
+.divider {
+  width: 48px; height: 3px;
+  background: linear-gradient(90deg, var(--violet), var(--accent));
+  border-radius: 3px; margin: 20px 0;
+}
+
+/* ─── BUTTONS ────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 30px; border-radius: 10px;
+  font-family: var(--font-display); font-size: 0.95rem; font-weight: 700;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: all 0.25s ease; letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--violet);
+  color: #fff;
+  box-shadow: var(--shadow-violet);
+}
+.btn-primary:hover {
+  background: var(--violet-light);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(124,58,237,0.5);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1.5px solid var(--border2);
+}
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(124,58,237,0.06);
+  transform: translateY(-2px);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--accent);
+  padding: 14px 0;
+  gap: 8px;
+}
+.btn-ghost:hover { gap: 14px; }
+.btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+/* ─── CARDS ──────────────────────────────────── */
+.card {
+  background: var(--ink2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  transition: all 0.3s ease;
+}
+.card:hover {
+  border-color: rgba(124,58,237,0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(124,58,237,0.15);
+}
+
+/* ─── NOISE OVERLAY ──────────────────────────── */
+.noise {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.4;
+}
+
+/* ═══════════════════════════════════════════════
+   HOME PAGE
+═══════════════════════════════════════════════ */
+
+/* HERO */
+.hero {
+  position: relative; overflow: hidden;
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding-top: var(--nav-h);
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: radial-gradient(ellipse 80% 60% at 60% 30%, rgba(124,58,237,0.18) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 40% at 80% 80%, rgba(167,139,250,0.08) 0%, transparent 60%),
+              var(--ink);
+}
+.hero-grid {
+  position: absolute; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+}
+.hero-content {
+  position: relative; z-index: 1;
+  max-width: 1280px; margin: 0 auto; padding: 0 5%;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+.hero-text {}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--accent);
+  margin-bottom: 28px;
+}
+.hero-eyebrow-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent); animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(167,139,250,0.4); }
+  50% { opacity: 0.8; transform: scale(1.1); box-shadow: 0 0 0 6px rgba(167,139,250,0); }
+}
+.hero h1 {
+  font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+  font-weight: 800; letter-spacing: -0.04em;
+  color: var(--white); line-height: 1.05; margin-bottom: 24px;
+}
+.hero h1 .line { display: block; }
+.hero h1 .accent { color: var(--accent); }
+.hero h1 .stroke {
+  -webkit-text-stroke: 1.5px var(--accent);
+  color: transparent;
+}
+.hero-desc {
+  font-size: 1.1rem; color: var(--text2);
+  max-width: 480px; line-height: 1.75; margin-bottom: 40px;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.hero-stat-row {
+  display: flex; gap: 40px; margin-top: 56px;
+  padding-top: 40px; border-top: 1px solid var(--border);
+}
+.hero-stat {}
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: 2rem; font-weight: 800; color: var(--white);
+  letter-spacing: -0.03em;
+}
+.hero-stat-num span { color: var(--accent); }
+.hero-stat-label { font-size: 0.82rem; color: var(--text2); margin-top: 4px; }
+
+/* Hero visual */
+.hero-visual {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-card-mock {
+  position: relative; width: 100%; max-width: 480px;
+  background: var(--ink2);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow), 0 0 60px rgba(124,58,237,0.15);
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.mock-bar {
+  height: 44px; background: var(--ink3);
+  display: flex; align-items: center; gap: 8px; padding: 0 16px;
+  border-bottom: 1px solid var(--border);
+}
+.mock-dot { width: 11px; height: 11px; border-radius: 50%; }
+.mock-dot:nth-child(1) { background: #ff5f57; }
+.mock-dot:nth-child(2) { background: #ffbd2e; }
+.mock-dot:nth-child(3) { background: #28ca41; }
+.mock-url {
+  flex: 1; height: 26px; background: var(--surface);
+  border-radius: 6px; margin-left: 10px; display: flex; align-items: center;
+  padding: 0 12px; font-size: 0.72rem; color: var(--text2);
+}
+.mock-body { padding: 24px; }
+.mock-hero-strip {
+  height: 110px; background: linear-gradient(135deg, var(--violet) 0%, var(--ink3) 100%);
+  border-radius: 10px; margin-bottom: 16px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.mock-hero-strip::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.07) 0%, transparent 60%);
+}
+.mock-hero-text {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: 1.1rem; color: #fff; letter-spacing: -0.02em; z-index: 1;
+}
+.mock-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.mock-card-item {
+  height: 60px; background: var(--surface);
+  border-radius: 8px; border: 1px solid var(--border);
+}
+.mock-rows { display: flex; flex-direction: column; gap: 8px; }
+.mock-row {
+  height: 10px; background: var(--surface); border-radius: 4px;
+}
+.mock-row:nth-child(2) { width: 75%; }
+.mock-row:nth-child(3) { width: 55%; }
+
+.hero-badge-float {
+  position: absolute; background: var(--ink2);
+  border: 1px solid var(--border2);
+  border-radius: 12px; padding: 12px 18px;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  font-size: 0.82rem; color: var(--text);
+  animation: float 4s ease-in-out infinite;
+}
+.hero-badge-float strong { color: var(--white); font-weight: 600; }
+.hero-badge-float.b1 {
+  top: -20px; left: -40px;
+  animation-delay: 0.5s;
+}
+.hero-badge-float.b2 {
+  bottom: 40px; right: -40px;
+  animation-delay: 1s;
+}
+.badge-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--violet-glow);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+}
+
+/* INTRO */
+.intro-section { padding: 80px 0; background: var(--ink2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.intro-inner { max-width: 1280px; margin: 0 auto; padding: 0 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.intro-text h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; color: var(--white); margin-bottom: 20px; }
+.intro-text p { color: var(--text2); line-height: 1.8; margin-bottom: 16px; }
+.intro-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.pill {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 100px; padding: 7px 16px;
+  font-size: 0.82rem; color: var(--text2);
+  transition: all 0.2s;
+}
+.pill:hover { border-color: var(--accent); color: var(--accent); background: rgba(124,58,237,0.08); }
+
+.intro-features { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.intro-feat {
+  background: var(--ink3); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 24px;
+  transition: all 0.3s;
+}
+.intro-feat:hover { border-color: rgba(124,58,237,0.3); transform: translateY(-3px); }
+.feat-icon { font-size: 1.6rem; margin-bottom: 12px; }
+.feat-title { font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; color: var(--white); margin-bottom: 6px; }
+.feat-desc { font-size: 0.82rem; color: var(--text2); line-height: 1.6; }
+
+/* SERVICES OVERVIEW */
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 60px; }
+.service-card {
+  background: var(--ink2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 32px;
+  transition: all 0.3s ease; position: relative; overflow: hidden;
+}
+.service-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--violet), var(--accent));
+  opacity: 0; transition: opacity 0.3s;
+}
+.service-card:hover { border-color: rgba(124,58,237,0.25); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+.service-card:hover::before { opacity: 1; }
+.service-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; margin-bottom: 20px;
+  transition: all 0.3s;
+}
+.service-card:hover .service-icon { background: var(--violet); transform: scale(1.05); }
+.service-card h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+.service-card p { font-size: 0.88rem; color: var(--text2); line-height: 1.7; }
+
+/* WHY US */
+.why-section { background: var(--ink2); position: relative; overflow: hidden; }
+.why-bg {
+  position: absolute; top: -100px; right: -100px;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(124,58,237,0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.why-list { display: flex; flex-direction: column; gap: 20px; margin-top: 40px; }
+.why-item {
+  display: flex; gap: 20px; align-items: flex-start;
+  background: var(--ink3); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 24px;
+  transition: all 0.3s;
+}
+.why-item:hover { border-color: rgba(124,58,237,0.25); transform: translateX(6px); }
+.why-num {
+  font-family: var(--font-display); font-size: 1.8rem; font-weight: 800;
+  color: rgba(124,58,237,0.2); line-height: 1; flex-shrink: 0; min-width: 40px;
+}
+.why-item-content h4 { font-family: var(--font-display); font-weight: 700; color: var(--white); margin-bottom: 6px; }
+.why-item-content p { font-size: 0.88rem; color: var(--text2); line-height: 1.7; }
+
+.why-visual {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+.why-metric {
+  background: var(--ink3); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px;
+  text-align: center; transition: all 0.3s;
+}
+.why-metric:hover { border-color: rgba(124,58,237,0.3); transform: translateY(-4px); }
+.why-metric:nth-child(1) { grid-column: span 2; }
+.metric-num {
+  font-family: var(--font-display); font-size: 2.5rem; font-weight: 800;
+  color: var(--accent); letter-spacing: -0.04em; display: block;
+}
+.metric-label { font-size: 0.85rem; color: var(--text2); margin-top: 6px; }
+
+/* TESTIMONIALS */
+.testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 60px; }
+.testimonial-card {
+  background: var(--ink2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 32px;
+  transition: all 0.3s;
+}
+.testimonial-card:hover { border-color: rgba(124,58,237,0.25); transform: translateY(-4px); }
+.stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 16px; letter-spacing: 2px; }
+.testimonial-text { font-size: 0.95rem; color: var(--text2); line-height: 1.8; font-style: italic; margin-bottom: 24px; }
+.testimonial-author { display: flex; align-items: center; gap: 14px; }
+.author-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--violet), var(--accent));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 700; color: #fff; font-size: 0.95rem;
+}
+.author-name { font-weight: 600; color: var(--white); font-size: 0.92rem; }
+.author-role { font-size: 0.8rem; color: var(--text2); }
+
+/* HOME CTA */
+.home-cta {
+  background: var(--ink2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  text-align: center; padding: 100px 5%;
+  position: relative; overflow: hidden;
+}
+.home-cta-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(124,58,237,0.12) 0%, transparent 70%);
+}
+.home-cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+.home-cta h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -0.03em; color: var(--white); margin-bottom: 20px; }
+.home-cta p { font-size: 1.05rem; color: var(--text2); margin-bottom: 40px; line-height: 1.7; }
+.cta-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+/* CLIENTS BAR */
+.clients-section { padding: 60px 0; border-bottom: 1px solid var(--border); }
+.clients-label { text-align: center; font-size: 0.82rem; color: var(--text2); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 36px; }
+.clients-row { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; }
+.client-tag {
+  background: var(--ink2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 20px;
+  font-size: 0.85rem; color: var(--text2);
+  transition: all 0.2s;
+}
+.client-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ═══════════════════════════════════════════════
+   ABOUT PAGE
+═══════════════════════════════════════════════ */
+.page-hero {
+  position: relative; overflow: hidden;
+  padding: calc(var(--nav-h) + 80px) 5% 80px;
+  background: var(--ink2); border-bottom: 1px solid var(--border);
+}
+.page-hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 80% at 80% 20%, rgba(124,58,237,0.12) 0%, transparent 70%);
+}
+.page-hero-content { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; }
+.page-hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; letter-spacing: -0.04em; color: var(--white); margin-bottom: 20px; }
+.page-hero p { font-size: 1.1rem; color: var(--text2); max-width: 560px; line-height: 1.7; }
+
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-bottom: 80px; }
+
+.founder-card {
+  background: var(--ink2); border: 1px solid var(--border);
+  border-radius: 20px; padding: 40px; text-align: center;
+}
+.founder-avatar {
+  width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 24px;
+  background: linear-gradient(135deg, var(--violet) 0%, var(--accent) 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 2.2rem; font-weight: 800; color: #fff;
+  box-shadow: 0 0 40px rgba(124,58,237,0.4);
+}
+.founder-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: var(--white); margin-bottom: 6px; }
+.founder-title { font-size: 0.88rem; color: var(--accent); font-weight: 500; margin-bottom: 20px; }
+.founder-bio { font-size: 0.92rem; color: var(--text2); line-height: 1.75; }
+.founder-skills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 24px; }
+.skill-tag {
+  background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.2);
+  border-radius: 6px; padding: 5px 12px;
+  font-size: 0.78rem; color: var(--accent);
+}
+
+.mvv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px; }
+.mvv-card {
+  background: var(--ink2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 36px;
+  position: relative; overflow: hidden;
+}
+.mvv-card::after {
+  content: attr(data-label);
+  position: absolute; top: -10px; right: 20px;
+  font-family: var(--font-display); font-size: 5rem; font-weight: 800;
+  color: rgba(124,58,237,0.04); line-height: 1; pointer-events: none;
+}
+.mvv-card h3 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; color: var(--white); margin-bottom: 14px; }
+.mvv-card p { font-size: 0.9rem; color: var(--text2); line-height: 1.75; }
+.mvv-icon { font-size: 2rem; margin-bottom: 16px; }
+
+.values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 60px; }
+.value-item {
+  background: var(--ink2); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 28px;
+  display: flex; gap: 16px; align-items: flex-start;
+  transition: all 0.3s;
+}
+.value-item:hover { border-color: rgba(124,58,237,0.3); transform: translateY(-3px); }
+.value-check {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.25);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent); font-size: 0.85rem; flex-shrink: 0; margin-top: 2px;
+}
+.value-item h4 { font-weight: 600; color: var(--white); font-size: 0.95rem; margin-bottom: 6px; }
+.value-item p { font-size: 0.85rem; color: var(--text2); line-height: 1.6; }
+
+/* ═══════════════════════════════════════════════
+   SERVICES PAGE
+═══════════════════════════════════════════════ */
+.services-detailed { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 60px; }
+.service-detail-card {
+  background: var(--ink2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 32px;
+  transition: all 0.3s; position: relative; overflow: hidden;
+}
+.service-detail-card:hover { border-color: rgba(124,58,237,0.3); transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+.sdc-top { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.sdc-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.2);
+  display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+  transition: background 0.3s;
+}
+.service-detail-card:hover .sdc-icon { background: var(--violet); }
+.sdc-name { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--white); }
+.sdc-desc { font-size: 0.88rem; color: var(--text2); line-height: 1.7; margin-bottom: 20px; }
+.sdc-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.sdc-list li {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.83rem; color: var(--text2);
+}
+.sdc-list li::before { content: '✓'; color: var(--accent); font-weight: 700; font-size: 0.8rem; }
+
+/* PRICING */
+.pricing-section { background: var(--ink2); }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 60px; }
+.pricing-card {
+  background: var(--ink3); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 40px 32px;
+  position: relative; transition: all 0.3s;
+}
+.pricing-card.featured {
+  background: linear-gradient(160deg, rgba(124,58,237,0.18) 0%, var(--ink3) 100%);
+  border-color: rgba(124,58,237,0.5);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(124,58,237,0.2);
+}
+.pricing-card:hover:not(.featured) { border-color: rgba(124,58,237,0.25); transform: translateY(-4px); }
+.pricing-badge {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--violet); color: #fff;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 5px 18px; border-radius: 100px;
+  white-space: nowrap;
+}
+.pricing-tier { font-size: 0.78rem; color: var(--text2); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+.pricing-price {
+  font-family: var(--font-display);
+  font-size: 2.8rem; font-weight: 800; color: var(--white); letter-spacing: -0.04em;
+  margin-bottom: 4px;
+}
+.pricing-price sub { font-size: 1rem; font-weight: 400; color: var(--text2); }
+.pricing-note { font-size: 0.82rem; color: var(--text2); margin-bottom: 28px; }
+.pricing-divider { height: 1px; background: var(--border); margin: 24px 0; }
+.pricing-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+.pricing-list li { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; color: var(--text2); }
+.pricing-list li.has { color: var(--text); }
+.check-y { color: var(--accent); font-size: 1rem; }
+.check-n { color: #555; font-size: 1rem; }
+
+/* FAQ */
+.faq-list { max-width: 800px; margin: 60px auto 0; display: flex; flex-direction: column; gap: 16px; }
+.faq-item {
+  background: var(--ink2); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); overflow: hidden;
+  transition: border-color 0.2s;
+}
+.faq-item.open { border-color: rgba(124,58,237,0.3); }
+.faq-q {
+  padding: 22px 28px; display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; gap: 20px;
+}
+.faq-q span { font-weight: 600; color: var(--white); font-size: 0.95rem; }
+.faq-arrow {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: var(--surface); display: flex; align-items: center; justify-content: center;
+  color: var(--text2); flex-shrink: 0; transition: all 0.3s; font-size: 0.8rem;
+}
+.faq-item.open .faq-arrow { background: var(--violet); color: #fff; transform: rotate(45deg); }
+.faq-a {
+  max-height: 0; overflow: hidden; transition: max-height 0.35s ease;
+}
+.faq-item.open .faq-a { max-height: 300px; }
+.faq-a-inner { padding: 0 28px 22px; font-size: 0.9rem; color: var(--text2); line-height: 1.75; }
+
+/* ═══════════════════════════════════════════════
+   PORTFOLIO PAGE
+═══════════════════════════════════════════════ */
+.portfolio-filter { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 48px; }
+.filter-btn {
+  background: var(--ink2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 9px 20px;
+  font-size: 0.85rem; color: var(--text2);
+  cursor: pointer; transition: all 0.2s;
+}
+.filter-btn:hover, .filter-btn.active { background: var(--violet); border-color: var(--violet); color: #fff; }
+
+.portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px; }
+.portfolio-item {
+  background: var(--ink2); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  transition: all 0.3s;
+}
+.portfolio-item:hover { border-color: rgba(124,58,237,0.3); transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+.portfolio-preview {
+  height: 200px; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.portfolio-preview-inner { width: 85%; background: var(--ink3); border-radius: 10px; overflow: hidden; border: 1px solid var(--border2); }
+.preview-bar { height: 28px; background: var(--surface); display: flex; align-items: center; gap: 5px; padding: 0 10px; }
+.preview-dot { width: 8px; height: 8px; border-radius: 50%; }
+.preview-body { padding: 12px; }
+.preview-block { border-radius: 4px; margin-bottom: 8px; }
+
+.pi-type1 .portfolio-preview { background: linear-gradient(135deg, #1a0533 0%, #0d0d18 100%); }
+.pi-type2 .portfolio-preview { background: linear-gradient(135deg, #001a0d 0%, #0d0d18 100%); }
+.pi-type3 .portfolio-preview { background: linear-gradient(135deg, #1a1000 0%, #0d0d18 100%); }
+.pi-type4 .portfolio-preview { background: linear-gradient(135deg, #001333 0%, #0d0d18 100%); }
+
+.portfolio-info { padding: 24px; }
+.portfolio-tag {
+  display: inline-block;
+  background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.2);
+  color: var(--accent); border-radius: 6px;
+  font-size: 0.73rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+  padding: 3px 10px; margin-bottom: 10px;
+}
+.portfolio-info h3 { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--white); margin-bottom: 8px; }
+.portfolio-info p { font-size: 0.85rem; color: var(--text2); line-height: 1.6; }
+
+/* ═══════════════════════════════════════════════
+   CONTACT PAGE
+═══════════════════════════════════════════════ */
+.contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; align-items: start; margin-top: 60px; }
+
+.contact-info { display: flex; flex-direction: column; gap: 24px; }
+.contact-card {
+  background: var(--ink2); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 24px;
+  display: flex; align-items: flex-start; gap: 16px;
+  transition: all 0.3s;
+}
+.contact-card:hover { border-color: rgba(124,58,237,0.3); transform: translateX(4px); }
+.contact-card-icon {
+  width: 44px; height: 44px; border-radius: 11px; flex-shrink: 0;
+  background: rgba(124,58,237,0.12); border: 1px solid rgba(124,58,237,0.2);
+  display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+}
+.contact-card h4 { font-weight: 600; color: var(--white); font-size: 0.9rem; margin-bottom: 4px; }
+.contact-card p, .contact-card a { font-size: 0.88rem; color: var(--text2); text-decoration: none; transition: color 0.2s; }
+.contact-card a:hover { color: var(--accent); }
+
+.wa-button {
+  display: flex; align-items: center; gap: 14px;
+  background: #25d366; border-radius: var(--radius-sm);
+  padding: 18px 24px; text-decoration: none; transition: all 0.3s;
+  border: none; cursor: pointer;
+}
+.wa-button:hover { background: #20ba5a; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,211,102,0.3); }
+.wa-button-text { font-weight: 700; color: #fff; font-size: 0.95rem; }
+.wa-button-sub { font-size: 0.8rem; color: rgba(255,255,255,0.8); }
+
+.social-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.social-link {
+  width: 42px; height: 42px; border-radius: 10px;
+  background: var(--ink2); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text2); font-size: 1rem; text-decoration: none;
+  transition: all 0.2s;
+}
+.social-link:hover { background: var(--violet); border-color: var(--violet); color: #fff; transform: translateY(-2px); }
+
+/* FORM */
+.contact-form {
+  background: var(--ink2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 40px;
+}
+.form-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: var(--white); margin-bottom: 8px; }
+.form-sub { font-size: 0.88rem; color: var(--text2); margin-bottom: 32px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group.full { grid-column: span 2; }
+.form-label { font-size: 0.82rem; font-weight: 600; color: var(--text); letter-spacing: 0.03em; }
+.form-input, .form-select, .form-textarea {
+  background: var(--ink3); border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); padding: 13px 16px;
+  color: var(--white); font-family: var(--font-body); font-size: 0.9rem;
+  transition: all 0.2s; outline: none; width: 100%;
+}
+.form-input::placeholder, .form-textarea::placeholder { color: var(--text2); }
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--violet); background: var(--ink2);
+  box-shadow: 0 0 0 3px rgba(124,58,237,0.15);
+}
+.form-select { appearance: none; cursor: pointer; }
+.form-textarea { min-height: 130px; resize: vertical; }
+.form-submit {
+  width: 100%; margin-top: 8px;
+  background: var(--violet); color: #fff;
+  border: none; border-radius: var(--radius-sm); padding: 15px;
+  font-family: var(--font-display); font-size: 1rem; font-weight: 700;
+  cursor: pointer; transition: all 0.25s; letter-spacing: 0.01em;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.form-submit:hover { background: var(--violet-light); transform: translateY(-2px); box-shadow: var(--shadow-violet); }
+
+/* ─── FOOTER ──────────────────────────────── */
+footer {
+  background: var(--ink); border-top: 1px solid var(--border);
+  padding: 70px 5% 36px;
+}
+.footer-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+.footer-brand {}
+.footer-logo { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; color: var(--white); margin-bottom: 14px; }
+.footer-logo span { color: var(--accent); }
+.footer-tagline { font-size: 0.88rem; color: var(--text2); line-height: 1.7; max-width: 280px; margin-bottom: 24px; }
+.footer-col h4 { font-family: var(--font-display); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); margin-bottom: 20px; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { font-size: 0.88rem; color: var(--text2); text-decoration: none; cursor: pointer; transition: color 0.2s; }
+.footer-links a:hover { color: var(--accent); }
+.footer-bottom { max-width: 1280px; margin: 0 auto; padding-top: 28px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.footer-copy { font-size: 0.83rem; color: var(--text2); }
+.footer-copy span { color: var(--accent); }
+.footer-legal { display: flex; gap: 24px; }
+.footer-legal a { font-size: 0.83rem; color: var(--text2); text-decoration: none; cursor: pointer; transition: color 0.2s; }
+.footer-legal a:hover { color: var(--accent); }
+
+/* ─── TOAST ──────────────────────────────── */
+.toast {
+  position: fixed; bottom: 30px; right: 30px; z-index: 999;
+  background: var(--surface); border: 1px solid rgba(124,58,237,0.4);
+  border-radius: var(--radius-sm); padding: 16px 24px;
+  color: var(--white); font-size: 0.9rem;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  transform: translateY(100px); opacity: 0;
+  transition: all 0.35s ease;
+  max-width: 320px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast-icon { color: var(--accent); margin-right: 8px; }
+
+/* ─── ANIMATIONS ──────────────────────────── */
+.fade-in {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── RESPONSIVE ──────────────────────────── */
+@media (max-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr; gap: 60px; }
+  .hero-visual { display: none; }
+  .intro-inner { grid-template-columns: 1fr; gap: 40px; }
+  .why-grid { grid-template-columns: 1fr; gap: 40px; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .mvv-grid { grid-template-columns: 1fr 1fr; }
+  .pricing-grid { grid-template-columns: 1fr 1fr; }
+  .pricing-card.featured { transform: none; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .section { padding: 70px 0; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .mvv-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-group.full { grid-column: span 1; }
+  .intro-features { grid-template-columns: 1fr; }
+  .hero-stat-row { flex-wrap: wrap; gap: 24px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .hero-badge-float { display: none; }
+}
+
+@media (max-width: 480px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .why-visual { grid-template-columns: 1fr; }
+  .why-metric:nth-child(1) { grid-column: span 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-inner">
+    <a class="logo" onclick="showPage('home')">Dan-Hafiz<span>-Tech</span></a>
+    <ul class="nav-links">
+      <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+      <li><a onclick="showPage('about')" id="nav-about">About</a></li>
+      <li><a onclick="showPage('services')" id="nav-services">Services</a></li>
+      <li><a onclick="showPage('portfolio')" id="nav-portfolio">Portfolio</a></li>
+      <li><a onclick="showPage('contact')" id="nav-contact" class="nav-cta">Get a Quote</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="showPage('home');closeMenu()">Home</a>
+  <a onclick="showPage('about');closeMenu()">About</a>
+  <a onclick="showPage('services');closeMenu()">Services</a>
+  <a onclick="showPage('portfolio');closeMenu()">Portfolio</a>
+  <a onclick="showPage('contact');closeMenu()">Contact</a>
+</div>
+
+<!-- ═══════════ HOME PAGE ═══════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="noise"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-dot"></span>
+          Professional Web Development Agency
+        </div>
+        <h1>
+          <span class="line">We Build</span>
+          <span class="line accent">Websites That</span>
+          <span class="line stroke">Win Clients.</span>
+        </h1>
+        <p class="hero-desc">
+          From schools and clinics to startups and NGOs — we craft fast, modern, and conversion-focused websites that make your brand stand out and your business grow.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" onclick="showPage('contact')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            Start Your Project
+          </a>
+          <a class="btn btn-outline" onclick="showPage('portfolio')">View Our Work</a>
+        </div>
+        <div class="hero-stat-row">
+          <div class="hero-stat">
+            <div class="hero-stat-num">50<span>+</span></div>
+            <div class="hero-stat-label">Projects Delivered</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">100<span>%</span></div>
+            <div class="hero-stat-label">Client Satisfaction</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">5<span>★</span></div>
+            <div class="hero-stat-label">Average Rating</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div style="position:relative; width:100%;">
+          <div class="hero-card-mock">
+            <div class="mock-bar">
+              <div class="mock-dot"></div>
+              <div class="mock-dot"></div>
+              <div class="mock-dot"></div>
+              <div class="mock-url">danhafiz-tech.com</div>
+            </div>
+            <div class="mock-body">
+              <div class="mock-hero-strip">
+                <div class="mock-hero-text">Your Business Online →</div>
+              </div>
+              <div class="mock-cards">
+                <div class="mock-card-item"></div>
+                <div class="mock-card-item"></div>
+                <div class="mock-card-item"></div>
+              </div>
+              <div class="mock-rows">
+                <div class="mock-row"></div>
+                <div class="mock-row"></div>
+                <div class="mock-row"></div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-badge-float b1">
+            <div class="badge-icon">⚡</div>
+            <div><strong>Fast Delivery</strong><br>7–14 day turnaround</div>
+          </div>
+          <div class="hero-badge-float b2">
+            <div class="badge-icon">🔒</div>
+            <div><strong>Secure & Reliable</strong><br>SSL + hosting support</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTS BAR -->
+  <section class="clients-section">
+    <div class="container">
+      <p class="clients-label">Serving businesses across multiple sectors</p>
+      <div class="clients-row">
+        <div class="client-tag">🏫 Private Schools</div>
+        <div class="client-tag">🏪 Small Businesses</div>
+        <div class="client-tag">🏥 Clinics & Hospitals</div>
+        <div class="client-tag">⛪ Religious Orgs</div>
+        <div class="client-tag">🌍 NGOs</div>
+        <div class="client-tag">🚀 Startups</div>
+        <div class="client-tag">👤 Personal Brands</div>
+        <div class="client-tag">🖥️ Business Centers</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="intro-section">
+    <div class="intro-inner">
+      <div class="intro-text fade-in">
+        <div class="badge">About Dan-Hafiz-Tech</div>
+        <h2>More Than a Developer — A Growth Partner</h2>
+        <div class="divider"></div>
+        <p>Dan-Hafiz-Tech is a one-person web development agency built on the belief that every organization — big or small — deserves a powerful online presence without breaking the bank.</p>
+        <p>We combine clean, modern design with smart development to build websites that don't just look great — they convert visitors into paying clients.</p>
+        <div class="intro-pills">
+          <div class="pill">HTML / CSS</div>
+          <div class="pill">JavaScript</div>
+          <div class="pill">PHP</div>
+          <div class="pill">MySQL</div>
+          <div class="pill">WordPress</div>
+          <div class="pill">Responsive Design</div>
+        </div>
+      </div>
+      <div class="intro-features fade-in">
+        <div class="intro-feat">
+          <div class="feat-icon">🎯</div>
+          <div class="feat-title">Results-Focused</div>
+          <div class="feat-desc">Every pixel is placed with purpose — to attract, engage, and convert your ideal clients.</div>
+        </div>
+        <div class="intro-feat">
+          <div class="feat-icon">📱</div>
+          <div class="feat-title">Mobile-First</div>
+          <div class="feat-desc">Every site is fully responsive and tested across all devices and screen sizes.</div>
+        </div>
+        <div class="intro-feat">
+          <div class="feat-icon">⚡</div>
+          <div class="feat-title">Fast & Optimized</div>
+          <div class="feat-desc">Speed-optimized code and assets so your site loads instantly and ranks on Google.</div>
+        </div>
+        <div class="intro-feat">
+          <div class="feat-icon">🛠️</div>
+          <div class="feat-title">Ongoing Support</div>
+          <div class="feat-desc">We don't disappear after launch — maintenance and updates are always available.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES OVERVIEW -->
+  <section class="section">
+    <div class="container">
+      <div class="fade-in">
+        <div class="badge">What We Build</div>
+        <h2 class="section-title">Services That <span>Drive Results</span></h2>
+        <div class="divider"></div>
+        <p class="section-sub">From simple landing pages to full-blown school management systems — we build it all.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card fade-in">
+          <div class="service-icon">🏢</div>
+          <h3>Business Websites</h3>
+          <p>Professional, brand-aligned websites that establish credibility and bring in more customers for your business.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">🏫</div>
+          <h3>School Websites</h3>
+          <p>Clean, informative school websites with admissions pages, news sections, and parent portals.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">🛒</div>
+          <h3>E-Commerce Stores</h3>
+          <p>Fully functional online stores with product listings, cart, payments, and order management.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">🖥️</div>
+          <h3>Admin Dashboards</h3>
+          <p>Custom backend systems for managing data, users, records, and operations with ease.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">🎓</div>
+          <h3>School Management Systems</h3>
+          <p>Complete platforms for attendance, grades, fees, staff, and student records — all in one system.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">🔧</div>
+          <h3>Maintenance & Redesign</h3>
+          <p>Keep your existing site fresh, fast, and secure with ongoing maintenance and modern redesigns.</p>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:50px;">
+        <a class="btn btn-outline" onclick="showPage('services')">
+          View All Services
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section why-section">
+    <div class="why-bg"></div>
+    <div class="container">
+      <div class="why-grid">
+        <div class="fade-in">
+          <div class="badge">Why Choose Us</div>
+          <h2 class="section-title">Built for <span>Serious Business</span></h2>
+          <div class="divider"></div>
+          <p class="section-sub">We understand what it takes for a small business or school to compete online. That's why we build sites that mean business.</p>
+          <div class="why-list">
+            <div class="why-item">
+              <div class="why-num">01</div>
+              <div class="why-item-content">
+                <h4>Affordable Without Compromise</h4>
+                <p>Professional-grade websites at prices that make sense for local businesses, schools, and NGOs.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-num">02</div>
+              <div class="why-item-content">
+                <h4>Personal Attention to Every Project</h4>
+                <p>As a one-person agency, your project gets 100% focus — not handed off to a junior team member.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-num">03</div>
+              <div class="why-item-content">
+                <h4>Fast Turnaround Times</h4>
+                <p>Most projects delivered in 7–21 days. No unnecessary delays or waiting queues.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-num">04</div>
+              <div class="why-item-content">
+                <h4>After-Launch Support</h4>
+                <p>We stay available for updates, fixes, and guidance long after your site goes live.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="why-visual fade-in">
+          <div class="why-metric">
+            <span class="metric-num">100%</span>
+            <div class="metric-label">Projects Delivered On Time</div>
+          </div>
+          <div class="why-metric">
+            <span class="metric-num">50+</span>
+            <div class="metric-label">Websites Built</div>
+          </div>
+          <div class="why-metric">
+            <span class="metric-num">5★</span>
+            <div class="metric-label">Client Rating</div>
+          </div>
+          <div class="why-metric">
+            <span class="metric-num">24h</span>
+            <div class="metric-label">Response Time</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="container">
+      <div class="fade-in" style="text-align:center;">
+        <div class="badge">Client Testimonials</div>
+        <h2 class="section-title">Trusted by <span>Real Clients</span></h2>
+        <div class="divider" style="margin:20px auto;"></div>
+        <p class="section-sub" style="margin:0 auto 0;">Here's what clients say about working with Dan-Hafiz-Tech.</p>
+      </div>
+      <div class="testimonials-grid" style="margin-top:60px;">
+        <div class="testimonial-card fade-in">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Dan delivered our school website in less than 2 weeks. It looks exactly like what we envisioned — clean, professional, and easy to manage. Parents love it."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">MA</div>
+            <div>
+              <div class="author-name">Mr. Abdullahi M.</div>
+              <div class="author-role">Principal, Bright Future Academy</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"We needed a simple but professional website for our business center. Dan-Hafiz-Tech gave us exactly that — fast, affordable, and stunning. Highly recommended!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">FK</div>
+            <div>
+              <div class="author-name">Fatimah K.</div>
+              <div class="author-role">Owner, CyberLink Business Center</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"The admin dashboard Dan built for our clinic transformed how we manage patient records. It's intuitive, secure, and he was available every step of the way."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">Dr</div>
+            <div>
+              <div class="author-name">Dr. Ibrahim A.</div>
+              <div class="author-role">Medical Director, Al-Shifa Clinic</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOME CTA -->
+  <section class="home-cta">
+    <div class="home-cta-bg"></div>
+    <div class="home-cta-inner fade-in">
+      <div class="badge" style="margin:0 auto 20px;">Ready to Get Started?</div>
+      <h2>Let's Build Something <span style="color:var(--accent);">Remarkable</span></h2>
+      <p>Whether you need a simple landing page or a complete web system — we're ready to bring your vision to life. Get a free quote today.</p>
+      <div class="cta-buttons">
+        <a class="btn btn-primary" onclick="showPage('contact')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Get a Free Quote
+        </a>
+        <a class="btn btn-outline" onclick="showPage('services')">View Pricing</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+<!-- END HOME -->
+
+
+<!-- ═══════════ ABOUT PAGE ═══════════ -->
+<div id="page-about" class="page">
+
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+      <div class="badge">Our Story</div>
+      <h1>About <span style="color:var(--accent);">Dan-Hafiz-Tech</span></h1>
+      <p>A one-person agency with a big vision — making professional web development accessible to every business, school, and organization.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="about-grid fade-in">
+        <div>
+          <div class="badge">The Founder</div>
+          <h2 class="section-title">Meet the <span>Person Behind</span> the Work</h2>
+          <div class="divider"></div>
+          <p style="color:var(--text2); line-height:1.8; margin-bottom:16px;">Dan-Hafiz-Tech was founded with a simple but powerful belief: that quality web development shouldn't be a luxury reserved for big companies with massive budgets.</p>
+          <p style="color:var(--text2); line-height:1.8; margin-bottom:16px;">Too many local businesses, schools, clinics, and NGOs are either priced out of professional web services or end up with poor-quality sites that hurt their credibility instead of building it.</p>
+          <p style="color:var(--text2); line-height:1.8; margin-bottom:32px;">That gap is exactly why this agency exists — to bridge the divide between professional-grade development and affordable, accessible pricing for organizations that deserve to thrive online.</p>
+          <a class="btn btn-primary" onclick="showPage('contact')">Work With Me</a>
+        </div>
+        <div class="founder-card fade-in">
+          <div class="founder-avatar">DH</div>
+          <div class="founder-name">Dan Hafiz</div>
+          <div class="founder-title">Founder & Lead Developer</div>
+          <p class="founder-bio">A passionate full-stack web developer with expertise in building clean, functional, and business-focused websites. Dedicated to helping clients succeed online with modern, tailored web solutions.</p>
+          <div class="founder-skills">
+            <div class="skill-tag">HTML5</div>
+            <div class="skill-tag">CSS3</div>
+            <div class="skill-tag">JavaScript</div>
+            <div class="skill-tag">PHP</div>
+            <div class="skill-tag">MySQL</div>
+            <div class="skill-tag">Responsive Design</div>
+            <div class="skill-tag">UI/UX</div>
+            <div class="skill-tag">WordPress</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--ink2); border-top:1px solid var(--border);">
+    <div class="container">
+      <div class="fade-in" style="text-align:center;">
+        <div class="badge">Mission & Vision</div>
+        <h2 class="section-title">What <span>Drives Us</span></h2>
+        <div class="divider" style="margin:20px auto;"></div>
+      </div>
+      <div class="mvv-grid">
+        <div class="mvv-card fade-in" data-label="M">
+          <div class="mvv-icon">🎯</div>
+          <h3>Our Mission</h3>
+          <p>To provide every business, school, NGO, and individual with professional, affordable, and results-driven web development services that help them grow their presence and impact online.</p>
+        </div>
+        <div class="mvv-card fade-in" data-label="V">
+          <div class="mvv-icon">🔭</div>
+          <h3>Our Vision</h3>
+          <p>To become the most trusted web development partner for small and mid-size organizations across Africa and beyond — known for quality, reliability, and genuine care for client success.</p>
+        </div>
+        <div class="mvv-card fade-in" data-label="W">
+          <div class="mvv-icon">💡</div>
+          <h3>Why We Exist</h3>
+          <p>Because too many local businesses are invisible online. We exist to change that — one well-crafted website at a time, giving every client the digital presence they deserve.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="fade-in">
+        <div class="badge">Core Values</div>
+        <h2 class="section-title">What We <span>Stand For</span></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="values-grid">
+        <div class="value-item fade-in">
+          <div class="value-check">✓</div>
+          <div>
+            <h4>Quality First</h4>
+            <p>Every project is built with the highest standards of code quality, design, and performance.</p>
+          </div>
+        </div>
+        <div class="value-item fade-in">
+          <div class="value-check">✓</div>
+          <div>
+            <h4>Honest Communication</h4>
+            <p>Clear timelines, transparent pricing, and no hidden surprises — ever.</p>
+          </div>
+        </div>
+        <div class="value-item fade-in">
+          <div class="value-check">✓</div>
+          <div>
+            <h4>Client-Centered Approach</h4>
+            <p>Your goals and vision are at the center of everything we design and build.</p>
+          </div>
+        </div>
+        <div class="value-item fade-in">
+          <div class="value-check">✓</div>
+          <div>
+            <h4>Continuous Improvement</h4>
+            <p>Always learning new technologies and refining skills to deliver cutting-edge solutions.</p>
+          </div>
+        </div>
+        <div class="value-item fade-in">
+          <div class="value-check">✓</div>
+          <div>
+            <h4>Reliability</h4>
+            <p>Deadlines are honored, calls are answered, and commitments are kept — always.</p>
+          </div>
+        </div>
+        <div class="value-item fade-in">
+          <div class="value-check">✓</div>
+          <div>
+            <h4>Accessibility</h4>
+            <p>Making professional web services accessible to organizations of all sizes and budgets.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<!-- END ABOUT -->
+
+
+<!-- ═══════════ SERVICES PAGE ═══════════ -->
+<div id="page-services" class="page">
+
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+      <div class="badge">What We Offer</div>
+      <h1>Our <span style="color:var(--accent);">Services</span></h1>
+      <p>From landing pages to full systems — we provide end-to-end web development tailored to your specific needs and budget.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="fade-in">
+        <div class="badge">All Services</div>
+        <h2 class="section-title">Everything You Need <span>Online</span></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="services-detailed">
+        <div class="service-detail-card fade-in">
+          <div class="sdc-top"><div class="sdc-icon">🏢</div><div class="sdc-name">Business Websites</div></div>
+          <p class="sdc-desc">Professional websites for small businesses, shops, and corporate organizations that build credibility and attract clients.</p>
+          <ul class="sdc-list">
+            <li>Modern, branded design</li>
+            <li>Services & product pages</li>
+            <li>Contact forms & Google Maps</li>
+            <li>Mobile responsive</li>
+            <li>SEO-ready structure</li>
+          </ul>
+        </div>
+        <div class="service-detail-card fade-in">
+          <div class="sdc-top"><div class="sdc-icon">🏫</div><div class="sdc-name">School Websites</div></div>
+          <p class="sdc-desc">Informative, clean school websites that showcase programs, news, and admissions to attract parents and students.</p>
+          <ul class="sdc-list">
+            <li>Admissions pages</li>
+            <li>News & announcements</li>
+            <li>Staff & class showcase</li>
+            <li>Gallery section</li>
+            <li>Parent contact portal</li>
+          </ul>
+        </div>
+        <div class="service-detail-card fade-in">
+          <div class="sdc-top"><div class="sdc-icon">👤</div><div class="sdc-name">Portfolio Websites</div></div>
+          <p class="sdc-desc">Stunning personal portfolio sites for freelancers, creatives, and professionals to showcase their work and skills.</p>
+          <ul class="sdc-list">
+            <li>Work showcase gallery</li>
+            <li>Bio & skills section</li>
+            <li>Resume/CV download</li>
+            <li>Client testimonials</li>
+            <li>Contact & hire section</li>
+          </ul>
+        </div>
+        <div class="service-detail-card fade-in">
+          <div class="sdc-top"><div class="sdc-icon">🛒</div><div class="sdc-name">E-Commerce Websites</div></div>
+          <p class="sdc-desc">Full online stores with product listings, shopping cart, payment gateway, and order management capabilities.</p>
+          <ul class="sdc-list">
+            <li>Product catalog & filters</li>
+            <li>Shopping cart & checkout</li>
+            <li>Payment integration</li>
+            <li>Order management</li>
+            <li>Inventory tracking</li>
+          </ul>
+        </div>
+        <div class="service-detail-card fade-in">
+          <div class="sdc-top"><div class="sdc-icon">🎯</div><div class="sdc-name">Landing Pages</div></div>
+          <p class="sdc-desc">High-converting single-page sites built specifically to promote one product, service, or campaign and generate leads.</p>
+          <ul class="sdc-list">
+            <li>Strong hero & CTA</li>
+            <li>Benefits & features section</li>
+            <li>Lead capture form</li>
+            <li>Social proof section</li>
+            <li>Conversion-optimized</li>
+          </ul>
+        </div>
+        <div class="service-detail-card fade-in">
+          <div class="sdc-top"><div class="sdc-icon">📰</div><div class="sdc-name">Blog & News Websites</div></div>
+          <p class="sdc-desc">Content-driven websites for sharing news, articles, opinions, and resources with your audience.</p>
+          <ul class="sdc-list">
+            <li>Article management system</li>
+            <li>Categories & tags</li>
+            <li>Author profiles</li>
+            <li>Comment system</li>
+            <li>Newsletter integration</li>
+          </ul>
+        </div>
+        <div class="service-detail-card fade-in">
+          <div class="sdc-top"><div class="sdc-icon">🖥️</div><div class="sdc-name">Admin Dashboards</div></div>
+          <p class="sdc-desc">Custom backend systems for managing business data, users, reports, and operations from a central interface.</p>
+          <ul class="sdc-list">
+            <li>User management</li>
+            <li>Data tables & charts</li>
+            <li>Reports & exports</li>
+            <li>Role-based access</li>
+            <li>Real-time updates</li>
+          </ul>
+        </div>
+        <div class="service-detail-card fade-in">
+          <div class="sdc-top"><div class="sdc-icon">🎓</div><div class="sdc-name">School Management Systems</div></div>
+          <p class="sdc-desc">All-in-one platforms for schools to manage students, staff, attendance, grades, fees, and more.</p>
+          <ul class="sdc-list">
+            <li>Student & staff records</li>
+            <li>Attendance tracking</li>
+            <li>Grade & result management</li>
+            <li>Fee payment tracking</li>
+            <li>Report generation</li>
+          </ul>
+        </div>
+        <div class="service-detail-card fade-in">
+          <div class="sdc-top"><div class="sdc-icon">🌐</div><div class="sdc-name">Hosting & Domain Support</div></div>
+          <p class="sdc-desc">End-to-end support for getting your website live — domain registration, hosting setup, SSL, and deployment.</p>
+          <ul class="sdc-list">
+            <li>Domain registration</li>
+            <li>Hosting setup</li>
+            <li>SSL certificate</li>
+            <li>Email setup</li>
+            <li>Full deployment</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section pricing-section">
+    <div class="container">
+      <div class="fade-in" style="text-align:center;">
+        <div class="badge">Transparent Pricing</div>
+        <h2 class="section-title">Simple, <span>Honest Pricing</span></h2>
+        <div class="divider" style="margin:20px auto;"></div>
+        <p class="section-sub" style="margin:0 auto;">Starting prices for common project types. Every project is unique — get a custom quote for your specific needs.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card fade-in">
+          <div class="pricing-tier">Basic</div>
+          <div class="pricing-price">₦30,000<sub> / from</sub></div>
+          <div class="pricing-note">Ideal for landing pages & simple sites</div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-list">
+            <li class="has"><span class="check-y">✓</span> Up to 3 pages</li>
+            <li class="has"><span class="check-y">✓</span> Mobile responsive</li>
+            <li class="has"><span class="check-y">✓</span> Contact form</li>
+            <li class="has"><span class="check-y">✓</span> SEO basics</li>
+            <li class="has"><span class="check-y">✓</span> 7-day delivery</li>
+            <li><span class="check-n">✗</span> Admin panel</li>
+            <li><span class="check-n">✗</span> Database integration</li>
+            <li><span class="check-n">✗</span> Custom systems</li>
+          </ul>
+          <a class="btn btn-outline" style="width:100%;justify-content:center;" onclick="showPage('contact')">Get Started</a>
+        </div>
+        <div class="pricing-card featured fade-in">
+          <div class="pricing-badge">Most Popular</div>
+          <div class="pricing-tier">Standard</div>
+          <div class="pricing-price">₦80,000<sub> / from</sub></div>
+          <div class="pricing-note">Perfect for businesses & schools</div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-list">
+            <li class="has"><span class="check-y">✓</span> Up to 8 pages</li>
+            <li class="has"><span class="check-y">✓</span> Mobile responsive</li>
+            <li class="has"><span class="check-y">✓</span> Contact & inquiry forms</li>
+            <li class="has"><span class="check-y">✓</span> Full SEO setup</li>
+            <li class="has"><span class="check-y">✓</span> 14-day delivery</li>
+            <li class="has"><span class="check-y">✓</span> Basic admin panel</li>
+            <li class="has"><span class="check-y">✓</span> Database integration</li>
+            <li><span class="check-n">✗</span> Custom systems</li>
+          </ul>
+          <a class="btn btn-primary" style="width:100%;justify-content:center;" onclick="showPage('contact')">Get Started</a>
+        </div>
+        <div class="pricing-card fade-in">
+          <div class="pricing-tier">Custom</div>
+          <div class="pricing-price">Custom<sub> quote</sub></div>
+          <div class="pricing-note">For complex systems & platforms</div>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-list">
+            <li class="has"><span class="check-y">✓</span> Unlimited pages</li>
+            <li class="has"><span class="check-y">✓</span> Mobile responsive</li>
+            <li class="has"><span class="check-y">✓</span> All form types</li>
+            <li class="has"><span class="check-y">✓</span> Advanced SEO</li>
+            <li class="has"><span class="check-y">✓</span> Agreed timeline</li>
+            <li class="has"><span class="check-y">✓</span> Full admin system</li>
+            <li class="has"><span class="check-y">✓</span> Complex databases</li>
+            <li class="has"><span class="check-y">✓</span> Custom features</li>
+          </ul>
+          <a class="btn btn-outline" style="width:100%;justify-content:center;" onclick="showPage('contact')">Request Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="container">
+      <div class="fade-in" style="text-align:center;">
+        <div class="badge">FAQs</div>
+        <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+        <div class="divider" style="margin:20px auto;"></div>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item fade-in">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>How long does it take to build a website?</span>
+            <div class="faq-arrow">+</div>
+          </div>
+          <div class="faq-a"><div class="faq-a-inner">Simple websites typically take 5–10 days. Standard multi-page websites take 10–21 days. Complex systems like school management platforms or e-commerce stores may take 30–60 days depending on scope. We'll give you a clear timeline before starting your project.</div></div>
+        </div>
+        <div class="faq-item fade-in">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>Do you offer payment in installments?</span>
+            <div class="faq-arrow">+</div>
+          </div>
+          <div class="faq-a"><div class="faq-a-inner">Yes! For most projects, we accept 50% upfront to start the work and the remaining 50% upon completion before handover. For larger projects, a 3-installment plan can be arranged. We're flexible and always happy to discuss what works best for you.</div></div>
+        </div>
+        <div class="faq-item fade-in">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>Will I be able to update the website myself?</span>
+            <div class="faq-arrow">+</div>
+          </div>
+          <div class="faq-a"><div class="faq-a-inner">Absolutely. Depending on the type of site, we either build a user-friendly admin panel that lets you update content yourself, or we provide simple training and documentation. We can also offer a maintenance package if you'd prefer us to handle all updates.</div></div>
+        </div>
+        <div class="faq-item fade-in">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>Do you help with domain and hosting?</span>
+            <div class="faq-arrow">+</div>
+          </div>
+          <div class="faq-a"><div class="faq-a-inner">Yes — we handle everything from domain registration to hosting setup, SSL certificate installation, and full deployment. We'll help you choose the right hosting plan based on your site's needs and budget.</div></div>
+        </div>
+        <div class="faq-item fade-in">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>What information do I need to provide to start?</span>
+            <div class="faq-arrow">+</div>
+          </div>
+          <div class="faq-a"><div class="faq-a-inner">To get started, we'll need a brief description of your business or organization, your goals for the website, any design preferences or inspiration sites you like, your logo and brand colors (if available), and the content (text and images) you want on the site. We'll guide you through the rest in our initial consultation.</div></div>
+        </div>
+        <div class="faq-item fade-in">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>Do you build websites for NGOs and religious organizations?</span>
+            <div class="faq-arrow">+</div>
+          </div>
+          <div class="faq-a"><div class="faq-a-inner">Yes, absolutely. We have experience working with NGOs, faith-based organizations, mosques, churches, and community groups. We understand your unique needs and offer special pricing for non-profit organizations.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<!-- END SERVICES -->
+
+
+<!-- ═══════════ PORTFOLIO PAGE ═══════════ -->
+<div id="page-portfolio" class="page">
+
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+      <div class="badge">Our Work</div>
+      <h1>Portfolio & <span style="color:var(--accent);">Projects</span></h1>
+      <p>A showcase of websites and systems we've designed and built — each one crafted to serve real business goals.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="portfolio-filter">
+        <button class="filter-btn active" onclick="filterPortfolio('all', this)">All Projects</button>
+        <button class="filter-btn" onclick="filterPortfolio('school', this)">Schools</button>
+        <button class="filter-btn" onclick="filterPortfolio('business', this)">Business</button>
+        <button class="filter-btn" onclick="filterPortfolio('dashboard', this)">Dashboards</button>
+        <button class="filter-btn" onclick="filterPortfolio('portfolio', this)">Portfolio</button>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="portfolio-item pi-type1 fade-in" data-cat="school">
+          <div class="portfolio-preview">
+            <div class="portfolio-preview-inner">
+              <div class="preview-bar">
+                <div class="preview-dot" style="background:#ff5f57;"></div>
+                <div class="preview-dot" style="background:#ffbd2e;"></div>
+                <div class="preview-dot" style="background:#28ca41;"></div>
+              </div>
+              <div class="preview-body">
+                <div class="preview-block" style="height:40px;background:linear-gradient(90deg,#7c3aed,#4c1d95);border-radius:6px;margin-bottom:8px;"></div>
+                <div class="preview-block" style="height:10px;background:#2d2d3d;width:70%;"></div>
+                <div class="preview-block" style="height:10px;background:#2d2d3d;width:50%;margin-top:5px;"></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px;">
+                  <div style="height:30px;background:#2d2d3d;border-radius:4px;"></div>
+                  <div style="height:30px;background:#2d2d3d;border-radius:4px;"></div>
+                  <div style="height:30px;background:#2d2d3d;border-radius:4px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-info">
+            <div class="portfolio-tag">School Website</div>
+            <h3>Bright Future Academy</h3>
+            <p>A modern school website with admissions, news, gallery, and parent inquiry portal.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item pi-type2 fade-in" data-cat="business">
+          <div class="portfolio-preview">
+            <div class="portfolio-preview-inner">
+              <div class="preview-bar">
+                <div class="preview-dot" style="background:#ff5f57;"></div>
+                <div class="preview-dot" style="background:#ffbd2e;"></div>
+                <div class="preview-dot" style="background:#28ca41;"></div>
+              </div>
+              <div class="preview-body">
+                <div class="preview-block" style="height:40px;background:linear-gradient(90deg,#059669,#064e3b);border-radius:6px;margin-bottom:8px;"></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
+                  <div style="height:35px;background:#1d2d1d;border-radius:4px;"></div>
+                  <div style="height:35px;background:#1d2d1d;border-radius:4px;"></div>
+                </div>
+                <div class="preview-block" style="height:10px;background:#1d2d1d;width:85%;"></div>
+                <div class="preview-block" style="height:10px;background:#1d2d1d;width:60%;margin-top:5px;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-info">
+            <div class="portfolio-tag">Business Website</div>
+            <h3>CyberLink Business Center</h3>
+            <p>Professional website for a business center with services, pricing, and online booking.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item pi-type3 fade-in" data-cat="dashboard">
+          <div class="portfolio-preview">
+            <div class="portfolio-preview-inner">
+              <div class="preview-bar">
+                <div class="preview-dot" style="background:#ff5f57;"></div>
+                <div class="preview-dot" style="background:#ffbd2e;"></div>
+                <div class="preview-dot" style="background:#28ca41;"></div>
+              </div>
+              <div class="preview-body">
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:8px;">
+                  <div style="height:28px;background:#2d2000;border-radius:4px;border:1px solid #f59e0b33;"></div>
+                  <div style="height:28px;background:#2d2000;border-radius:4px;border:1px solid #f59e0b33;"></div>
+                  <div style="height:28px;background:#2d2000;border-radius:4px;border:1px solid #f59e0b33;"></div>
+                </div>
+                <div style="height:50px;background:#1e1500;border-radius:4px;border:1px solid #f59e0b22;margin-bottom:8px;display:flex;align-items:center;padding:0 8px;">
+                  <div style="height:8px;background:#f59e0b;border-radius:3px;width:60%;"></div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:4px;">
+                  <div style="height:8px;background:#2d2000;border-radius:3px;"></div>
+                  <div style="height:8px;background:#2d2000;border-radius:3px;width:75%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-info">
+            <div class="portfolio-tag">Admin Dashboard</div>
+            <h3>Al-Shifa Clinic Management</h3>
+            <p>Full patient record management system with appointments, billing, and staff access controls.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item pi-type4 fade-in" data-cat="portfolio">
+          <div class="portfolio-preview">
+            <div class="portfolio-preview-inner">
+              <div class="preview-bar">
+                <div class="preview-dot" style="background:#ff5f57;"></div>
+                <div class="preview-dot" style="background:#ffbd2e;"></div>
+                <div class="preview-dot" style="background:#28ca41;"></div>
+              </div>
+              <div class="preview-body">
+                <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
+                  <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#1d4ed8);flex-shrink:0;"></div>
+                  <div>
+                    <div style="height:8px;background:#1e2d4d;border-radius:3px;width:80px;margin-bottom:4px;"></div>
+                    <div style="height:6px;background:#1e2d4d;border-radius:3px;width:50px;"></div>
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+                  <div style="height:40px;background:#0d1b30;border-radius:4px;border:1px solid #1e3a5f;"></div>
+                  <div style="height:40px;background:#0d1b30;border-radius:4px;border:1px solid #1e3a5f;"></div>
+                  <div style="height:40px;background:#0d1b30;border-radius:4px;border:1px solid #1e3a5f;"></div>
+                  <div style="height:40px;background:#0d1b30;border-radius:4px;border:1px solid #1e3a5f;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-info">
+            <div class="portfolio-tag">Portfolio Site</div>
+            <h3>Personal Developer Portfolio</h3>
+            <p>A sleek developer portfolio with project showcase, skills section, and client contact form.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item pi-type1 fade-in" data-cat="school">
+          <div class="portfolio-preview">
+            <div class="portfolio-preview-inner">
+              <div class="preview-bar">
+                <div class="preview-dot" style="background:#ff5f57;"></div>
+                <div class="preview-dot" style="background:#ffbd2e;"></div>
+                <div class="preview-dot" style="background:#28ca41;"></div>
+              </div>
+              <div class="preview-body">
+                <div style="height:35px;background:linear-gradient(90deg,#6d28d9,#2e1065);border-radius:5px;margin-bottom:8px;"></div>
+                <div style="height:8px;background:#2d2d3d;border-radius:3px;margin-bottom:5px;"></div>
+                <div style="height:8px;background:#2d2d3d;border-radius:3px;width:80%;margin-bottom:10px;"></div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+                  <div style="height:35px;background:#1a1a2e;border-radius:4px;border:1px solid #3d2070;"></div>
+                  <div style="height:35px;background:#1a1a2e;border-radius:4px;border:1px solid #3d2070;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-info">
+            <div class="portfolio-tag">School System</div>
+            <h3>EduTrack School Management</h3>
+            <p>Complete school management system with student records, grades, fees, and attendance tracking.</p>
+          </div>
+        </div>
+
+        <div class="portfolio-item pi-type2 fade-in" data-cat="business">
+          <div class="portfolio-preview">
+            <div class="portfolio-preview-inner">
+              <div class="preview-bar">
+                <div class="preview-dot" style="background:#ff5f57;"></div>
+                <div class="preview-dot" style="background:#ffbd2e;"></div>
+                <div class="preview-dot" style="background:#28ca41;"></div>
+              </div>
+              <div class="preview-body">
+                <div style="height:40px;background:linear-gradient(90deg,#0d9488,#134e4a);border-radius:6px;margin-bottom:8px;display:flex;align-items:center;padding:0 10px;">
+                  <div style="height:14px;background:rgba(255,255,255,0.2);border-radius:3px;width:60%;"></div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:8px;">
+                  <div style="height:50px;background:#0a2520;border-radius:4px;"></div>
+                  <div style="height:50px;background:#0a2520;border-radius:4px;"></div>
+                  <div style="height:50px;background:#0a2520;border-radius:4px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-info">
+            <div class="portfolio-tag">NGO Website</div>
+            <h3>Hope Foundation NGO</h3>
+            <p>An impactful non-profit website with donation page, programs, news, and volunteer registration.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:60px;" class="fade-in">
+        <p style="color:var(--text2); margin-bottom:24px; font-size:0.95rem;">Have a project in mind? Let's discuss how we can build it for you.</p>
+        <a class="btn btn-primary" onclick="showPage('contact')">
+          Start Your Project
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</div>
+<!-- END PORTFOLIO -->
+
+
+<!-- ═══════════ CONTACT PAGE ═══════════ -->
+<div id="page-contact" class="page">
+
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-content">
+      <div class="badge">Get In Touch</div>
+      <h1>Let's Build <span style="color:var(--accent);">Together</span></h1>
+      <p>Tell us about your project. We'll get back to you within 24 hours with a free consultation and quote.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info fade-in">
+          <div>
+            <h3 style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;color:var(--white);margin-bottom:8px;">Contact Information</h3>
+            <p style="font-size:0.88rem;color:var(--text2);margin-bottom:28px;">Reach out through any channel below. We're available and responsive.</p>
+          </div>
+
+          <a class="wa-button" href="https://wa.me/2348000000000" target="_blank">
+            <div style="font-size:1.6rem;">💬</div>
+            <div>
+              <div class="wa-button-text">Chat on WhatsApp</div>
+              <div class="wa-button-sub">Fastest way to reach us — reply within minutes</div>
+            </div>
+          </a>
+
+          <div class="contact-card">
+            <div class="contact-card-icon">📧</div>
+            <div>
+              <h4>Email Address</h4>
+              <a href="mailto:info@danhafiztech.com">info@danhafiztech.com</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-card-icon">📞</div>
+            <div>
+              <h4>Phone / WhatsApp</h4>
+              <a href="tel:+2348000000000">+234 800 000 0000</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-card-icon">📍</div>
+            <div>
+              <h4>Location</h4>
+              <p>Nigeria (Remote — Serving Clients Nationwide)</p>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-card-icon">⏰</div>
+            <div>
+              <h4>Working Hours</h4>
+              <p>Mon – Sat: 8:00 AM – 9:00 PM</p>
+            </div>
+          </div>
+
+          <div>
+            <p style="font-size:0.82rem;color:var(--text2);margin-bottom:12px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;">Follow Us</p>
+            <div class="social-row">
+              <a class="social-link" href="#" title="Facebook">f</a>
+              <a class="social-link" href="#" title="Instagram">in</a>
+              <a class="social-link" href="#" title="Twitter / X">𝕏</a>
+              <a class="social-link" href="#" title="LinkedIn">Li</a>
+              <a class="social-link" href="#" title="GitHub">gh</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form fade-in">
+          <div class="form-title">Send Us a Message</div>
+          <div class="form-sub">Fill in the form and we'll respond with a free quote and timeline estimate.</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">First Name *</label>
+              <input type="text" class="form-input" placeholder="Your first name" id="fname">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name *</label>
+              <input type="text" class="form-input" placeholder="Your last name" id="lname">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address *</label>
+              <input type="email" class="form-input" placeholder="your@email.com" id="femail">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone / WhatsApp</label>
+              <input type="tel" class="form-input" placeholder="+234 800 000 0000" id="fphone">
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Organization / Business Name</label>
+              <input type="text" class="form-input" placeholder="e.g. ABC School, XYZ Business" id="forg">
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Service Needed *</label>
+              <select class="form-select form-input" id="fservice">
+                <option value="">— Select a service —</option>
+                <option>Business Website</option>
+                <option>School Website</option>
+                <option>Portfolio Website</option>
+                <option>E-Commerce Website</option>
+                <option>Landing Page</option>
+                <option>Blog / News Website</option>
+                <option>Admin Dashboard</option>
+                <option>School Management System</option>
+                <option>Borrowing / Voting System</option>
+                <option>Website Maintenance</option>
+                <option>Website Redesign</option>
+                <option>Hosting & Domain Support</option>
+                <option>Other / Not Sure</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Budget Range</label>
+              <select class="form-select form-input" id="fbudget">
+                <option value="">— Select a range —</option>
+                <option>Under ₦30,000</option>
+                <option>₦30,000 – ₦80,000</option>
+                <option>₦80,000 – ₦200,000</option>
+                <option>₦200,000 – ₦500,000</option>
+                <option>Above ₦500,000</option>
+                <option>Flexible / Discuss</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label">Tell Us About Your Project *</label>
+              <textarea class="form-textarea" placeholder="Describe what you need, your goals, and any specific features or requirements you have in mind..." id="fmessage"></textarea>
+            </div>
+          </div>
+          <button class="form-submit" onclick="submitForm()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            Send Message & Get Free Quote
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+<!-- END CONTACT -->
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">Dan-Hafiz<span>-Tech</span></div>
+      <p class="footer-tagline">Professional, affordable, and reliable web development services for businesses, schools, NGOs, and startups.</p>
+      <div class="social-row">
+        <a class="social-link" href="#">f</a>
+        <a class="social-link" href="#">in</a>
+        <a class="social-link" href="#">𝕏</a>
+        <a class="social-link" href="#">Li</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul class="footer-links">
+        <li><a onclick="showPage('services')">Business Websites</a></li>
+        <li><a onclick="showPage('services')">School Websites</a></li>
+        <li><a onclick="showPage('services')">E-Commerce Stores</a></li>
+        <li><a onclick="showPage('services')">Admin Dashboards</a></li>
+        <li><a onclick="showPage('services')">School Systems</a></li>
+        <li><a onclick="showPage('services')">Landing Pages</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul class="footer-links">
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('about')">About Us</a></li>
+        <li><a onclick="showPage('portfolio')">Portfolio</a></li>
+        <li><a onclick="showPage('contact')">Contact</a></li>
+        <li><a onclick="showPage('services')">Pricing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul class="footer-links">
+        <li><a href="mailto:info@danhafiztech.com">info@danhafiztech.com</a></li>
+        <li><a href="tel:+2348000000000">+234 800 000 0000</a></li>
+        <li><a>Nigeria (Remote)</a></li>
+        <li><a>Mon–Sat: 8AM – 9PM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 <span>Dan-Hafiz-Tech</span>. All rights reserved.</div>
+    <div class="footer-legal">
+      <a>Privacy Policy</a>
+      <a>Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✓</span> <span id="toastMsg">Message sent successfully!</span>
+</div>
+
+<script>
+// ─── PAGE NAVIGATION ─────────────────────────
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-' + id);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(observeFadeIns, 100);
+}
+
+// ─── MOBILE MENU ─────────────────────────────
+function toggleMenu() {
+  const menu = document.getElementById('mobileMenu');
+  menu.classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// ─── NAV SCROLL ──────────────────────────────
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('mainNav');
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// ─── FAQ TOGGLE ──────────────────────────────
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ─── PORTFOLIO FILTER ────────────────────────
+function filterPortfolio(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.portfolio-item').forEach(item => {
+    if (cat === 'all' || item.dataset.cat === cat) {
+      item.style.display = 'block';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+}
+
+// ─── FORM SUBMIT ─────────────────────────────
+function submitForm() {
+  const fname = document.getElementById('fname').value.trim();
+  const femail = document.getElementById('femail').value.trim();
+  const fservice = document.getElementById('fservice').value;
+  const fmessage = document.getElementById('fmessage').value.trim();
+
+  if (!fname || !femail || !fservice || !fmessage) {
+    showToast('⚠️ Please fill in all required fields.', false);
+    return;
+  }
+  if (!femail.includes('@')) {
+    showToast('⚠️ Please enter a valid email address.', false);
+    return;
+  }
+
+  // In production, replace with actual PHP form submission
+  showToast('✓ Message sent! We\'ll reply within 24 hours.');
+  ['fname','lname','femail','fphone','forg','fservice','fbudget','fmessage'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+}
+
+function showToast(msg, success = true) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  toast.style.borderColor = success ? 'rgba(124,58,237,0.4)' : 'rgba(239,68,68,0.4)';
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+}
+
+// ─── FADE-IN OBSERVER ────────────────────────
+function observeFadeIns() {
+  const els = document.querySelectorAll('.page.active .fade-in:not(.visible)');
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(el => obs.observe(el));
+  } else {
+    els.forEach(el => el.classList.add('visible'));
+  }
+}
+
+// INIT
+window.addEventListener('load', () => {
+  observeFadeIns();
+  document.querySelector('.page.active .fade-in') && observeFadeIns();
+});
+document.addEventListener('scroll', () => observeFadeIns(), { passive: true });
+</script>
+</body>
+</html>
